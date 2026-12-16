@@ -1,27 +1,33 @@
-# NEXORA AI Website
+# NEXORA AI
 
-Public website: https://farhadkhankakar65-glitch.github.io/umair-estate/
+**Live website:** https://farhadkhankakar65-glitch.github.io/nexora-ai/
 
-## Current status
+## Website features currently in the repository
 
-- Static NEXORA AI marketing website hosted on GitHub Pages.
-- Responsive black-and-gold layout.
-- Service information, FAQ, demo assistant, and enquiry form.
-- Enquiry form opens the visitor's email app; it does not store submissions in a database.
-- The assistant is a local scripted demo, not a connected AI model.
-- No live order processing, owner dashboard, payment verification, or customer database is connected to this GitHub Pages site yet.
+- Responsive black-and-gold NEXORA AI website.
+- Service catalogue, engagement levels, process explanation and FAQs.
+- Local scripted assistant demo. It is **not** a live AI model and only uses fixed, approved sample responses.
+- Enquiry form submits consented enquiries to the configured Supabase REST endpoint.
+- Separate **Open in Gmail** action prepares an email draft addressed to the NEXORA contact inbox. The visitor must review and send the email themselves.
+
+## Important production status
+
+The public site is deployed, but the full customer-support product is not yet complete.
+
+- Supabase submission code is present, but a real submission still needs to be tested in the live site and verified in the database.
+- No protected owner dashboard or owner sign-in UI is implemented.
+- The assistant is not connected to an AI model or a server-side AI endpoint.
+- No live order processing, payment collection, payment verification, refunds or automatic customer fulfilment is implemented.
+- The site must not be described as providing 24/7 live AI support until the AI provider, server-side endpoint, knowledge base and monitoring are configured and tested.
+
+## Security requirements before launch
+
+1. Keep Supabase service-role keys and AI provider secrets on a server-side function only. Never place them in public HTML or JavaScript.
+2. Restrict owner data access to a verified owner identity. Do not rely on a generic authenticated-user policy for private customer records.
+3. Keep public insert policies narrow, validate input and add spam/rate controls.
+4. Add a clear privacy notice and retention policy for customer enquiries.
+5. Test form submission, database storage, owner access and email delivery end to end.
 
 ## Publishing
 
-The site is served from the repository's GitHub Pages deployment. Changes to files in `public/` appear after the Pages deployment completes.
-
-## Before accepting real customer orders
-
-1. Connect the frontend to a production database with secure row-level access policies.
-2. Add owner authentication and a protected leads/orders dashboard.
-3. Validate and rate-limit public submissions.
-4. Add a privacy notice and clear customer consent.
-5. Test the full customer-to-owner workflow, including notifications and status updates.
-6. Keep price quotes, refunds, and payment confirmation under owner approval.
-
-Do not put database service-role keys, passwords, or other secrets in public frontend files.
+GitHub Pages deploys the static site from this repository. Check the GitHub Actions deployment run after each code change before treating the change as live.
