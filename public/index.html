@@ -47,6 +47,22 @@ return 'I don’t have an approved answer for that yet. Please use the contact f
 }
 form.addEventListener('submit',e=>{e.preventDefault();const q=field.value.trim();if(!q)return;say(q,'user');field.value='';say(answer(q),'bot');});
 const lead=document.getElementById('nx-contact'),status=document.getElementById('nx-form-status');
-lead.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(lead);const subject=encodeURIComponent('NEXORA AI — New Project Enquiry');const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nBusiness: '+d.get('business')+'\nService: '+d.get('service')+'\nConsent: Yes\n\nMessage:\n'+d.get('message'));status.textContent='Your email app will open. Review the enquiry and tap Send.';window.location.href='mailto:Barakzaifarhad22@gmail.com?subject='+subject+'&body='+body;});
+const SUPABASE_URL='https://exzvshxfihrchbfkquou.supabase.co';
+const SUPABASE_KEY='sb_publishable_zP1tD79KOsuglHrp5zSMtw_n1JjoNgP';
+lead.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const d=new FormData(lead);
+ const submit=lead.querySelector('button[type="submit"]');
+ submit.disabled=true; submit.textContent='SENDING...';
+ status.textContent='Submitting your enquiry securely...';
+ const payload={name:String(d.get('name')||'').trim(),email:String(d.get('email')||'').trim(),business:String(d.get('business')||'').trim(),enquiry:'Service: '+String(d.get('service')||'Not specified')+'\\n\\n'+String(d.get('message')||'').trim(),consent:d.get('consent')==='on'};
+ try{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/leads',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},body:JSON.stringify(payload)});
+  if(!response.ok){const detail=await response.text();throw new Error('Database rejected the enquiry ('+response.status+'). '+detail.slice(0,180));}
+  lead.reset();status.textContent='Thank you. Your enquiry has been received. Our team will review it and respond soon.';
+ }catch(err){
+  status.textContent='We could not save your enquiry right now. Please try again later or email Barakzaifarhad22@gmail.com. ('+err.message+')';
+ }finally{submit.disabled=false;submit.textContent='SUBMIT ENQUIRY';}
+});
 })();
 </script></body></html>
