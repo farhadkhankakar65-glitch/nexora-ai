@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://farhadkhankakar65-glitch.github.io/nexora-ai/sitemap.xml
