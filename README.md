@@ -2,32 +2,24 @@
 
 **Live website:** https://farhadkhankakar65-glitch.github.io/nexora-ai/
 
-## Website features
+## Public website
+- Responsive black-and-gold homepage and service information.
+- Portfolio page with clearly labelled illustrative workflow concepts.
+- Privacy and terms pages.
+- Enquiry form is configured to use FormSubmit, but successful delivery is **not verified**. Test with a non-sensitive enquiry before relying on it.
+- The on-page assistant is a scripted preview, not a connected production AI system.
 
-- Responsive luxury black-and-gold NEXORA AI website.
-- Service catalogue, engagement levels, process explanation and FAQs.
-- Local scripted assistant demo. It is **not** connected to a live AI model and uses fixed sample responses.
-- Customer enquiry form submits to FormSubmit using its activation-token endpoint.
-- A separate email link lets visitors contact the NEXORA inbox directly.
+## Production status
+The GitHub Pages site is a public marketing website. It is not yet a complete automation platform:
+- No live customer database or owner dashboard on the public GitHub Pages site.
+- No verified email notification pipeline.
+- No payment processing, payment verification, refunds, or automatic fulfilment.
+- No production AI model is connected to the public homepage.
 
-## Current production status
+## Separate Cloudflare backend branch
+The `cloudflare-pages` branch contains a starter Cloudflare Pages Functions backend, D1 schema, and token-protected owner dashboard. It is **not deployed**. It requires a Cloudflare Pages project, D1 database binding named `DB`, and a secret named `ADMIN_TOKEN`. Follow `CLOUDFLARE-SETUP.md` on that branch. Account-level setup and secret creation must be completed by the account holder with responsible adult supervision.
 
-- GitHub Pages deployment is active.
-- FormSubmit endpoint has been configured with the activation token supplied by the account owner.
-- **Email activation and end-to-end delivery are not yet verified.** Submit a test enquiry and confirm the recipient inbox receives it before relying on the form.
-- No protected owner dashboard or owner sign-in UI is implemented.
-- The assistant is not connected to a live AI model or server-side AI endpoint.
-- No live order processing, payment collection, payment verification, refunds or automatic customer fulfilment is implemented.
-
-## Security and launch checklist
-
-1. Keep AI provider secrets and any private credentials on a server-side service only. Never put them in public HTML or JavaScript.
-2. Restrict owner data access to a verified owner identity.
-3. Validate public form input and maintain spam controls.
-4. Add a clear privacy notice and enquiry-retention policy before collecting customer data at scale.
-5. Test form submission and email delivery end to end.
-6. Do not advertise live AI support or automatic fulfilment until those services are connected and tested.
-
-## Publishing
-
-GitHub Pages deploys the static site from this repository. Check the GitHub Actions deployment run after each code change before treating the change as live.
+## Security
+- Never put passwords, API keys, owner tokens, or payment credentials in public files.
+- Do not collect card details or sensitive personal information through the enquiry form.
+- Verify form delivery and access controls before collecting real customer information.
