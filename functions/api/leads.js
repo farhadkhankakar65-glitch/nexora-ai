@@ -14,6 +14,8 @@ export async function onRequestPost({ request, env }) {
   const service = String(data?.service || "").trim().slice(0, 120);
   const message = String(data?.message || "").trim().slice(0, 2000);
   const consent = data?.consent === true;
+  const website = String(data?.website || "").trim();
+  if (website) return Response.json({ ok: true, message: "Your enquiry has been received." }, { headers });
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || !consent) {
     return Response.json({ error: "Please provide your name, valid email, enquiry and consent." }, { status: 400, headers });
   }
