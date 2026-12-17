@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env }) {
   const fallback = "I don’t have an approved answer for that yet. Please send an enquiry using the contact form so the team can review it.";
   if (!env.AI || typeof env.AI.run !== "function") {
     const match = FAQ.find(x => {
-      const words = question.toLowerCase().split(/\\W+/).filter(w => w.length > 3);
+      const words = question.toLowerCase().split(/\W+/).filter(w => w.length > 3);
       return words.some(w => (x.q + " " + x.a).toLowerCase().includes(w));
     });
     return Response.json({ answer: match?.a || fallback, mode: "approved-faq" }, { headers: cors });
