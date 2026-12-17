@@ -2,31 +2,31 @@
 
 **Live website:** https://farhadkhankakar65-glitch.github.io/nexora-ai/
 
-## Website features currently in the repository
+## Website features
 
-- Responsive black-and-gold NEXORA AI website.
+- Responsive luxury black-and-gold NEXORA AI website.
 - Service catalogue, engagement levels, process explanation and FAQs.
-- Local scripted assistant demo. It is **not** a live AI model and only uses fixed, approved sample responses.
-- Enquiry form submits consented enquiries to the configured Supabase REST endpoint.
-- Separate **Open in Gmail** action prepares an email draft addressed to the NEXORA contact inbox. The visitor must review and send the email themselves.
+- Local scripted assistant demo. It is **not** connected to a live AI model and uses fixed sample responses.
+- Customer enquiry form submits to FormSubmit using its activation-token endpoint.
+- A separate email link lets visitors contact the NEXORA inbox directly.
 
-## Important production status
+## Current production status
 
-The public site is deployed, but the full customer-support product is not yet complete.
-
-- Supabase submission code is present, but a real submission still needs to be tested in the live site and verified in the database.
+- GitHub Pages deployment is active.
+- FormSubmit endpoint has been configured with the activation token supplied by the account owner.
+- **Email activation and end-to-end delivery are not yet verified.** Submit a test enquiry and confirm the recipient inbox receives it before relying on the form.
 - No protected owner dashboard or owner sign-in UI is implemented.
-- The assistant is not connected to an AI model or a server-side AI endpoint.
+- The assistant is not connected to a live AI model or server-side AI endpoint.
 - No live order processing, payment collection, payment verification, refunds or automatic customer fulfilment is implemented.
-- The site must not be described as providing 24/7 live AI support until the AI provider, server-side endpoint, knowledge base and monitoring are configured and tested.
 
-## Security requirements before launch
+## Security and launch checklist
 
-1. Keep Supabase service-role keys and AI provider secrets on a server-side function only. Never place them in public HTML or JavaScript.
-2. Restrict owner data access to a verified owner identity. Do not rely on a generic authenticated-user policy for private customer records.
-3. Keep public insert policies narrow, validate input and add spam/rate controls.
-4. Add a clear privacy notice and retention policy for customer enquiries.
-5. Test form submission, database storage, owner access and email delivery end to end.
+1. Keep AI provider secrets and any private credentials on a server-side service only. Never put them in public HTML or JavaScript.
+2. Restrict owner data access to a verified owner identity.
+3. Validate public form input and maintain spam controls.
+4. Add a clear privacy notice and enquiry-retention policy before collecting customer data at scale.
+5. Test form submission and email delivery end to end.
+6. Do not advertise live AI support or automatic fulfilment until those services are connected and tested.
 
 ## Publishing
 
