@@ -78,7 +78,8 @@ lead.addEventListener("submit",async event=>{
   business:String(d.get("business")||"").trim(),
   service:String(d.get("service")||"").trim(),
   message:String(d.get("message")||"").trim(),
-  consent:d.get("consent")==="on"
+  consent:d.get("consent")==="on",
+  website:String(d.get("_honey")||"").trim()
  };
  submit.disabled=true; submit.textContent="SENDING...";
  status.textContent="Submitting your enquiry...";
