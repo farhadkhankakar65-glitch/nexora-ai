@@ -1,30 +1,50 @@
 # Cloudflare Pages deployment — NEXORA AI
 
-This is a separate deployment branch. The existing GitHub Pages site on main is unchanged.
+This branch is separate from the existing GitHub Pages site on `main`.
 
-## Deploy the site
+## 1. Deploy the website
 
-1. In Cloudflare dashboard, open Workers & Pages.
-2. Choose Create application → Pages → Connect to Git.
-3. Connect GitHub and select farhadkhankakar65-glitch/nexora-ai.
-4. Choose production branch: cloudflare-pages.
-5. Framework preset: None. Build command: leave blank. Build output directory: / (repository root).
-6. Click Save and Deploy.
+1. In Cloudflare dashboard, open **Workers & Pages**.
+2. Choose **Create application → Pages → Connect to Git**.
+3. Connect GitHub and select `farhadkhankakar65-glitch/nexora-ai`.
+4. Production branch: `cloudflare-pages`.
+5. Framework preset: **None**. Build command: leave blank. Build output directory: `.` (repository root).
+6. Save and deploy.
 
-## Set up enquiry storage
+The site includes a working FAQ demo endpoint at `POST /api/chat`. Without a Workers AI binding it uses the limited approved-FAQ fallback. To enable AI responses, add a Workers AI binding named `AI` in the Pages project's **Settings → Functions → Workers AI bindings**, then redeploy. It must remain limited to approved business information.
 
-1. Cloudflare → Storage & databases → D1 → Create database; name it nexora-leads.
-2. Open the D1 database console and run all SQL from schema.sql in this repository.
-3. Open the Pages project → Settings → Functions → D1 database bindings.
-4. Add binding: variable name DB; database nexora-leads.
-5. Save, then redeploy.
+## 2. Create enquiry storage
 
-The contact form sends POST /api/leads. Until the D1 binding exists, form submission intentionally returns an error and asks the visitor to email the business directly.
+1. Cloudflare → **Storage & databases → D1** → Create database named `nexora-leads`.
+2. Open its console and run the complete contents of `schema.sql`.
+3. Pages project → **Settings → Functions → D1 database bindings**.
+4. Add variable name `DB` and select database `nexora-leads`.
+5. Save and redeploy.
 
-## Test
+The public form sends `POST /api/leads`. It will not save enquiries until this binding is configured.
 
-Submit a test enquiry on the deployed Pages site, then confirm the row exists in D1. Do not advertise the form as operational until this succeeds.
+## 3. Configure the private owner dashboard
+
+1. In the Pages project, open **Settings → Variables and Secrets** (Functions).
+2. Add a secret named exactly `ADMIN_TOKEN`. Generate a long, unique random value; do not reuse a personal password and do not put the value in GitHub or public files.
+3. Save and redeploy.
+4. Open `https://YOUR-PAGES-DOMAIN/admin.html`, enter that token, and review enquiries. The dashboard calls the protected `/api/admin/leads` endpoint; the token is not saved in the page.
+5. Keep the token private and sign out on shared devices.
+
+Cloudflare account ownership, secret creation, and billing/account permissions must be handled by the account holder with a responsible adult's supervision.
+
+## 4. Test before sharing
+
+- Open the public website and submit a test enquiry using a test email address.
+- Confirm the row appears in D1 and in `/admin.html`.
+- Change its status and confirm it updates.
+- Test the FAQ preview.
+- Do not advertise the form/dashboard as operational until these tests pass.
 
 ## Limitations
 
-No owner dashboard, owner sign-in, lead-reading endpoint, email notification, payment processing, payment verification or automatic fulfilment exists yet. The /api/chat route is not connected to the website chat interface and is not a production AI service. Add spam protection and a protected owner dashboard before collecting customer leads at scale. Never put secrets in public files.
+- This is a starter system, not a complete agency automation platform.
+- Email notifications, customer email automation, payment processing/verification, refunds, and automatic fulfilment are not implemented.
+- The FAQ assistant only uses the approved knowledge included in the code; Workers AI is optional.
+- Add rate limiting / bot protection and test privacy, retention, and access controls before collecting leads at scale.
+- Never store card details, passwords, or sensitive customer information in enquiries.
