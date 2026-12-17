@@ -61,7 +61,10 @@ lead.addEventListener('submit',async e=>{
   service:String(d.get('service')||'').trim(),
   message:String(d.get('message')||'').trim(),
   consent:'Yes',
-  _subject:'NEXORA AI — New Project Enquiry'
+  _subject:'NEXORA AI — New Project Enquiry',
+  _replyto:String(d.get('email')||'').trim(),
+  _template:'table',
+  _url:'https://farhadkhankakar65-glitch.github.io/nexora-ai/'
  };
  submit.disabled=true;submit.textContent='SENDING...';
  status.textContent='Sending your enquiry securely...';
@@ -72,7 +75,7 @@ lead.addEventListener('submit',async e=>{
    body:JSON.stringify(payload)
   });
   const result=await response.json();
-  if(!response.ok||result.success===false)throw new Error(result.message||'Submission failed');
+  if(!response.ok||String(result.success)!=='true')throw new Error(result.message||'Submission failed');
   status.textContent='Enquiry submitted. Thank you — the NEXORA AI team will review it.';
   lead.reset();
  }catch(error){
